@@ -24,7 +24,7 @@ def find_paths():
 def base_clean(train, test):
     train, test = train.copy(), test.copy()
     
-    # --- 1. X3 & X11 Normalization (Your Logic) ---
+    # -- 1. X3 & X11 Normalization (Your Logic) --
     X3_map = {
         'low fat': 'Low Fat', 'lf': 'Low Fat', 'lowfat': 'Low Fat', 'low-fat': 'Low Fat',
         'regular': 'Regular', 'reg': 'Regular', 'r': 'Regular', 'non fat': 'Regular', 'non-fat': 'Regular'
@@ -36,7 +36,7 @@ def base_clean(train, test):
         'supermarket type3': 'Supermarket Type3', 'type 3': 'Supermarket Type3',
         'grocery store': 'Grocery Store', 'gs': 'Grocery Store'
     }
-
+    #==========
     for df in [train, test]:
         df['X3'] = df['X3'].astype(str).str.strip().str.lower().replace(X3_map)
         df.loc[df['X1'].astype(str).str.startswith('NC'), 'X3'] = 'Non-Edible'
